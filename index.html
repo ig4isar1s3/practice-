@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TagLab - HTML, CSS, JS & C Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="login" class="box anim-pop">
+    <div class="brand-badge anim-pulse">PRIME EDITION</div>
+    <h1><TagLab></h1>
+    <p>Learn HTML, CSS, JavaScript, and C with live examples and questions.</p>
+    <label for="phone">Phone number (10 digits)</label>
+    <input id="phone" type="tel" maxlength="10" placeholder="9876543210">
+    <button id="sendOtp">Get OTP</button>
+    <div id="otpArea" class="anim-slide" hidden>
+      <p id="demoOtp" class="hint-box"></p>
+      <label for="otp">Enter OTP</label>
+      <input id="otp" type="text" maxlength="4" placeholder="4-digit OTP">
+      <button id="verify">Sign in</button>
+    </div>
+    <p id="loginMsg" role="alert"></p>
+  </section>
+
+  <div id="app" hidden>
+    <header class="anim-fade-down">
+      <div class="header-left">
+        <strong><TagLab></strong>
+        <span class="pill anim-pulse">PRIME</span>
+      </div>
+      <nav>
+        <button data-page="learn">Learn</button>
+        <button data-page="tags">All tags, JS & C</button>
+        <button data-page="practice">Practice</button>
+        <button data-page="problems">Questions</button>
+        <button data-page="progress">Progress</button>
+        <button data-page="logile">Logile</button>
+        <button id="logout" class="ghost">Sign out</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="track-bar anim-fade">
+        <span>Active Track:</span>
+        <button id="trackHtml" class="track-btn active">HTML & CSS</button>
+        <button id="trackJs" class="track-btn">JavaScript</button>
+        <button id="trackC" class="track-btn">C Programming</button>
+      </div>
+
+      <section id="learn" class="page"></section>
+
+      <section id="tags" class="page" hidden>
+        <h2>Reference: HTML Tags, CSS, JS & C</h2>
+        <input id="search" placeholder="Search, e.g. table, flex, promise, printf, pointer, malloc">
+        <div id="tagList" class="grid"></div>
+      </section>
+
+      <section id="practice" class="page" hidden>
+        <h2>Practice Editor</h2>
+
+        <div id="webEditor" class="split">
+          <div>
+            <label for="htmlCode">HTML</label>
+            <textarea id="htmlCode" spellcheck="false"><h1>Hello Prime</h1>
+<p>Edit me!</p></textarea>
+            <label for="cssCode">CSS</label>
+            <textarea id="cssCode" spellcheck="false">h1 { color: #2563eb; }</textarea>
+          </div>
+          <iframe id="output" sandbox title="Your result"></iframe>
+        </div>
+
+        <div id="jsEditor" hidden>
+          <div class="row-actions">
+            <select id="jsPreset">
+              <option value="hello">Console & Variables</option>
+              <option value="dom">Arrays & Strings</option>
+              <option value="async">Promise & Event Loop</option>
+              <option value="json">JSON & map()</option>
+            </select>
+            <button id="runJs">Run JS</button>
+          </div>
+          <div class="split">
+            <div>
+              <label for="jsCode">JavaScript Code</label>
+              <textarea id="jsCode" spellcheck="false"></textarea>
+            </div>
+            <div>
+              <label>Console Output</label>
+              <pre id="jsConsole" class="console-out"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div id="cEditor" hidden>
+          <div class="row-actions">
+            <select id="cPreset">
+              <option value="hello">Hello World</option>
+              <option value="loop">For Loop & Sum</option>
+              <option value="pointer">Pointers & Arrays</option>
+              <option value="malloc">Dynamic Memory (malloc)</option>
+            </select>
+            <button id="runCSim">Simulate Output</button>
+          </div>
+          <div class="split">
+            <div>
+              <label for="cCode">C Source Code</label>
+              <textarea id="cCode" spellcheck="false"></textarea>
+            </div>
+            <div>
+              <label>Simulated Console / Notes</label>
+              <pre id="cConsole" class="console-out"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="problems" class="page" hidden></section>
+      <section id="progress" class="page" hidden></section>
+
+      <section id="logile" class="page" hidden>
+        <h2>Logile (Login & Profile)</h2>
+        <div class="card">
+          <p><strong>Status:</strong> Signed in via OTP</p>
+          <p><strong>Phone:</strong> <span id="logilePhone"></span></p>
+          <p><strong>Last Login:</strong> <span id="logileTime"></span></p>
+          <label for="studentName">Display Name</label>
+          <input id="studentName" type="text" placeholder="Your name">
+          <label for="rollNo">Roll Number</label>
+          <input id="rollNo" type="text" placeholder="e.g. 24BTECH01">
+          <button id="saveLogile">Save Logile</button>
+          <p id="logileMsg"></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
